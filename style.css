@@ -194,11 +194,15 @@ footer {
   }
 }
 
+@media (max-width: 47.5rem),
+       (orientation: landscape) and (pointer: coarse) and (max-height: 32rem) and (max-width: 62rem) {
+  .site-header { border-bottom: 0; }
+  .site-navigation { display: none; }
+}
+
 @media (max-width: 47.5rem) {
-  .site-navigation, .layout { width: calc(100% - 2rem); }
-  .site-navigation { column-gap: 1rem; }
-  .site-navigation a { min-height: 2.35rem; }
   .layout {
+    width: calc(100% - 2rem);
     grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
     padding-block: 1.15rem 2rem;
