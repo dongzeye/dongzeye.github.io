@@ -25,7 +25,22 @@
   <aside class="profile" aria-labelledby="profile-name">
     <img class="profile-avatar" src="profile-photo.png" alt="Portrait of Dongze Ye" width="1086" height="1448">
     <div class="profile-details">
-      <h1 id="profile-name">Dongze Ye</h1>
+      <div class="profile-heading">
+        <h1 id="profile-name">Dongze Ye</h1>
+        <details class="mobile-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Page sections">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#publications">Selected Papers</a>
+            <a href="#work">Experiences</a>
+            <a href="#talks">Talks</a>
+            <a href="#honors">Honors</a>
+            <a href="#services">Services</a>
+            <a href="#education">Education</a>
+          </nav>
+        </details>
+      </div>
       <p class="profile-affiliation">PhD Student in Computer Science<br>Thomas Lord Department of Computer Science</p>
       <ul class="profile-links" id="contact">
         <li class="profile-meta">
@@ -196,5 +211,19 @@
 <footer><a href="#top">Back to top</a></footer>
 </main>
 </div>
+<script>
+const mobileMenu = document.querySelector(".mobile-menu");
+document.addEventListener("click", (event) => {
+  if (mobileMenu.open && (!mobileMenu.contains(event.target) || event.target.closest("a"))) {
+    mobileMenu.open = false;
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector("summary").focus();
+  }
+});
+</script>
 </body>
 </html>

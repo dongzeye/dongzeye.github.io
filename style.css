@@ -37,6 +37,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .skip:focus { top: 1rem; }
 
 .site-header { border-bottom: 1px solid var(--rule); }
+.mobile-menu { display: none; }
 
 .site-navigation, .layout {
   width: min(calc(100% - 3rem), var(--page-width));
@@ -198,6 +199,52 @@ footer {
        (orientation: landscape) and (pointer: coarse) and (max-height: 32rem) and (max-width: 62rem) {
   .site-header { border-bottom: 0; }
   .site-navigation { display: none; }
+  .profile-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .mobile-menu {
+    display: block;
+    position: relative;
+    flex: none;
+  }
+  .mobile-menu summary {
+    color: var(--link);
+    cursor: pointer;
+    font-size: .9375rem;
+    line-height: 2.75rem;
+    padding-inline: .35rem;
+  }
+  .mobile-menu summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+  .mobile-menu nav {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    width: max-content;
+    max-height: min(55vh, 25rem);
+    overflow-y: auto;
+    border: 1px solid var(--rule);
+    border-radius: .35rem;
+    background: var(--paper);
+    box-shadow: 0 .25rem .8rem #22262a18;
+  }
+  .mobile-menu a {
+    display: block;
+    line-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .mobile-menu a:is(:hover, :focus-visible) {
+    background: #f2f5f8;
+    text-decoration: underline;
+  }
 }
 
 @media (max-width: 47.5rem) {
